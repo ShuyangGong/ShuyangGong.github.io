@@ -42,15 +42,18 @@
       --meta: 100px;   /* width of the left column (venues, dates) */
       --gap: 28px;
       --award: #c0392b;
+      --badge-arxiv: #7fe3f5; --badge-arxiv-ink: #08323d;
+      --badge-journal: #0f766e;
+      --badge-conf: #0b4f8f;
       --tab-line: color-mix(in srgb, var(--muted) 38%, var(--paper));
       --serif: Georgia, Charter, 'Bitstream Charter', 'Noto Serif', 'Times New Roman', 'Songti SC', 'STSong', serif;
       --zh: 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', serif;
       --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
     }
     @media (prefers-color-scheme: dark) {
-      :root:not([data-theme='light']) { --bar: #0f2236; --bar-edge: #08131f; --paper: #1b1f24; --ink: #e7ebee; --muted: #aab4be; --accent: #8cc2f8; --line: #3b434b; --award: #ff8f85; }
+      :root:not([data-theme='light']) { --bar: #0f2236; --bar-edge: #08131f; --paper: #1b1f24; --ink: #e7ebee; --muted: #aab4be; --accent: #8cc2f8; --line: #3b434b; --award: #ff8f85; --badge-arxiv: #2a6f7d; --badge-arxiv-ink: #e6fbff; --badge-journal: #1f857b; --badge-conf: #2f6aa8; }
     }
-    :root[data-theme='dark'] { color-scheme: dark; --bar: #0f2236; --bar-edge: #08131f; --paper: #1b1f24; --ink: #e7ebee; --muted: #aab4be; --accent: #8cc2f8; --line: #3b434b; --award: #ff8f85; }
+    :root[data-theme='dark'] { color-scheme: dark; --bar: #0f2236; --bar-edge: #08131f; --paper: #1b1f24; --ink: #e7ebee; --muted: #aab4be; --accent: #8cc2f8; --line: #3b434b; --award: #ff8f85; --badge-arxiv: #2a6f7d; --badge-arxiv-ink: #e6fbff; --badge-journal: #1f857b; --badge-conf: #2f6aa8; }
     :root[data-theme='light'] { color-scheme: light; }
 
     /* ---------- Base ---------- */
@@ -148,8 +151,16 @@
     .paper:last-child { border-bottom: 0; padding-bottom: 4px; }
     .paper .side { font-size: 11px; }
     .paper .side span { display: block; }
-    .venue { color: var(--ink); font-weight: 600; letter-spacing: .02em; }
-    .venue.preprint { color: var(--muted); font-weight: 400; }
+    /* Venue badges in the left column: arXiv preprints / journals / conferences */
+    .paper .side .venue {
+      display: block; width: 84px; margin-bottom: 6px; padding: 2px 0; border-radius: 4px;
+      font: 700 11px/1.6 var(--sans); letter-spacing: .02em; text-align: center; white-space: nowrap;
+      color: #fff; background: var(--badge-journal); box-shadow: 0 2px 5px rgba(0, 0, 0, .16);
+    }
+    .paper .side .venue.journal { background: var(--badge-journal); }
+    .paper .side .venue.conf { background: var(--badge-conf); }
+    .paper .side .venue.preprint { background: var(--badge-arxiv); color: var(--badge-arxiv-ink); }
+    .paper .side .side-note { width: 84px; text-align: center; font-size: 10.5px; color: var(--muted); }
     .paper h3 { font: 400 20px/1.45 var(--serif); letter-spacing: -.012em; text-wrap: pretty; }
     .paper h3 a { color: var(--ink); text-decoration: none; }
     .paper h3 a:hover { color: var(--accent); text-decoration: underline; }
@@ -159,7 +170,15 @@
     .paper-note { margin-top: 4px; font: 14.5px/1.7 var(--serif); color: var(--muted); }
     .award { margin-top: 4px; font: 12.5px/1.7 var(--sans); color: var(--accent); }
     .award::before { content: "\2605"; margin-right: 6px; font-size: 11px; }
-    .paper-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px; font: 11.5px/1.7 var(--sans); }
+    .paper-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .paper-links a {                       /* outlined buttons: ABS / ARXIV / PDF style */
+      display: inline-flex; align-items: center; padding: 3px 12px;
+      border: 1px solid var(--ink); border-radius: 3px;
+      font: 500 11px/1.6 var(--sans); letter-spacing: .06em; text-transform: uppercase;
+      color: var(--ink); text-decoration: none; background: transparent;
+      transition: background-color .15s, color .15s, border-color .15s;
+    }
+    .paper-links a:hover { background: var(--accent); border-color: var(--accent); color: var(--paper); }
     .topic + .topic { margin-top: 18px; }
     .topic-title { margin-top: 18px; font: 600 12px/1.6 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
 
@@ -218,7 +237,9 @@
       .year-group h2 { font-size: 24px; }
       .row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
       .side { padding-top: 0; }
-      .paper .side { display: flex; flex-wrap: wrap; gap: 0 10px; }
+      .paper .side { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; margin-bottom: 4px; }
+      .paper .side .venue { margin-bottom: 0; }
+      .paper .side .side-note { width: auto; }
       .paper h3 { font-size: 19px; }
       .talk { padding: 12px 0; }
       .course { padding: 10px 0; }
@@ -229,10 +250,10 @@
     }
     @media (pointer: coarse) {
       .site-nav a { min-height: 40px; display: inline-flex; align-items: center; }
-      .side-links a, .paper-links a, .section-link, .footer-links a { min-height: 44px; display: inline-flex; align-items: center; }
+      .side-links a, .section-link, .footer-links a { min-height: 44px; display: inline-flex; align-items: center; }
+      .paper-links a { min-height: 36px; }
       .theme-picker { min-height: 44px; }
       .tag { padding-top: 9px; padding-bottom: 9px; }
-      .paper-links { row-gap: 0; }
     }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme='light']) .portrait-frame img { filter: brightness(.92); }
@@ -245,6 +266,7 @@
     @media print {
       :root, :root[data-theme] { --paper: #fff; --ink: #111; --muted: #444; --accent: #111; --line: #ccc; color-scheme: light; }
       body { font-size: 11pt; }
+      .paper .side .venue { background: none !important; color: #111 !important; box-shadow: none; text-align: left; }
       .shell { width: 100%; }
       .topbar, .skip-link, .footer-links, .tags, .sidebar .portrait { display: none; }
       .layout { display: block; padding-top: 0; }
@@ -393,28 +415,28 @@
             <h3 class="topic-title">Perceptron models and random CSPs</h3>
             <ul class="paper-list" role="list">
             <li class="paper row" data-selected>
-              <div class="side"><span class="venue preprint">Preprint</span><span>2026</span></div>
+              <div class="side"><span class="venue preprint">arXiv</span><span class="side-note">2026</span></div>
               <div>
                 <h3><a href="https://arxiv.org/abs/2610.31736">Free energy fluctuations of symmetric perceptron models up to and including criticality</a></h3>
                 <p class="authors">with <a href="https://hangdu2000.github.io/MyHomePage/">H. Du</a>, <a href="https://www.bricehuang.com/index.html">B. Huang</a> and <a href="https://zhangsong-li.github.io">Z. Li</a></p>
-                <p class="paper-links"><a href="https://arxiv.org/abs/2610.31736">arXiv ↗</a></p>
+                <p class="paper-links"><a href="https://arxiv.org/abs/2610.31736">arXiv</a></p>
               </div>
             </li>
             <li class="paper row" data-selected>
-              <div class="side"><span class="venue preprint">Preprint</span><span>2026</span></div>
+              <div class="side"><span class="venue preprint">arXiv</span><span class="side-note">2026</span></div>
               <div>
                 <h3><a href="https://arxiv.org/abs/2610.06275">Strong freezing in binary perceptron models</a></h3>
                 <p class="authors">with <a href="https://fifalsp.github.io">S. Li</a></p>
-                <p class="paper-links"><a href="https://arxiv.org/abs/2610.06275">arXiv ↗</a><a href="https://shuyanggong.github.io/strong_freezing_talk.pdf">Slides ↗</a></p>
+                <p class="paper-links"><a href="https://arxiv.org/abs/2610.06275">arXiv</a><a href="https://shuyanggong.github.io/strong_freezing_talk.pdf">Slides</a></p>
               </div>
             </li>
             <li class="paper row">
-              <div class="side"><span class="venue">FOCS 2026</span><span>to appear</span></div>
+              <div class="side"><span class="venue conf">FOCS 2026</span><span class="side-note">to appear</span></div>
               <div>
                 <h3><a href="https://arxiv.org/abs/2604.00328">Stable algorithms cannot reliably find isolated perceptron solutions</a></h3>
                 <p class="authors">with <a href="https://www.bricehuang.com/index.html">B. Huang</a>, <a href="https://fifalsp.github.io">S. Li</a> and <a href="https://msellke.com">M. Sellke</a></p>
                 <p class="paper-note">Conference version to appear at <i>FOCS 2026</i></p>
-                <p class="paper-links"><a href="https://arxiv.org/abs/2604.00328">arXiv ↗</a></p>
+                <p class="paper-links"><a href="https://arxiv.org/abs/2604.00328">arXiv</a></p>
               </div>
             </li>
             </ul>
@@ -423,30 +445,30 @@
             <h3 class="topic-title">Random optimization and algorithmic thresholds</h3>
             <ul class="paper-list" role="list">
             <li class="paper row">
-              <div class="side"><span class="venue">ECP 2026</span></div>
+              <div class="side"><span class="venue journal">ECP 2026</span></div>
               <div>
                 <h3><a href="https://arxiv.org/abs/2507.19259">Finding a dense submatrix of a random matrix. Sharp bounds for online algorithms</a></h3>
                 <p class="authors">with <a href="https://shankarbhamidi.web.unc.edu">S. Bhamidi</a> and <a href="https://web.mit.edu/gamarnik/www/home.html">D. Gamarnik</a></p>
                 <p class="paper-note"><i>Electronic Communications in Probability</i></p>
-                <p class="paper-links"><a href="https://arxiv.org/abs/2507.19259">arXiv ↗</a><a href="https://projecteuclid.org/journals/electronic-communications-in-probability/volume-31/issue-none/Finding-a-dense-submatrix-of-a-random-matrix-Sharp-bounds/10.1214/26-ECP759.full">Journal ↗</a></p>
+                <p class="paper-links"><a href="https://arxiv.org/abs/2507.19259">arXiv</a><a href="https://projecteuclid.org/journals/electronic-communications-in-probability/volume-31/issue-none/Finding-a-dense-submatrix-of-a-random-matrix-Sharp-bounds/10.1214/26-ECP759.full">Journal</a></p>
               </div>
             </li>
             <li class="paper row" data-selected>
-              <div class="side"><span class="venue">PTRF 2025</span></div>
+              <div class="side"><span class="venue journal">PTRF 2025</span></div>
               <div>
                 <h3><a href="https://arxiv.org/abs/2307.06590">The algorithmic phase transition of random graph alignment problem</a></h3>
                 <p class="authors">with <a href="https://hangdu2000.github.io/MyHomePage/">H. Du</a> and R. Huang</p>
                 <p class="paper-note"><i>Probability Theory and Related Fields</i></p>
-                <p class="paper-links"><a href="https://arxiv.org/abs/2307.06590">arXiv ↗</a><a href="https://link.springer.com/article/10.1007/s00440-025-01370-z">Journal ↗</a></p>
+                <p class="paper-links"><a href="https://arxiv.org/abs/2307.06590">arXiv</a><a href="https://link.springer.com/article/10.1007/s00440-025-01370-z">Journal</a></p>
               </div>
             </li>
             <li class="paper row">
-              <div class="side"><span class="venue">RSA 2024</span></div>
+              <div class="side"><span class="venue journal">RSA 2024</span></div>
               <div>
                 <h3><a href="https://arxiv.org/abs/2210.07823">A polynomial-time approximation scheme for the maximal overlap of two independent Erdős–Rényi graphs</a></h3>
                 <p class="authors">with <a href="https://www.math.pku.edu.cn/teachers/dingjian/index.html">J. Ding</a> and <a href="https://hangdu2000.github.io/MyHomePage/">H. Du</a></p>
                 <p class="paper-note"><i>Random Structures and Algorithms</i></p>
-                <p class="paper-links"><a href="https://arxiv.org/abs/2210.07823">arXiv ↗</a><a href="https://onlinelibrary.wiley.com/doi/10.1002/rsa.21212">Journal ↗</a></p>
+                <p class="paper-links"><a href="https://arxiv.org/abs/2210.07823">arXiv</a><a href="https://onlinelibrary.wiley.com/doi/10.1002/rsa.21212">Journal</a></p>
               </div>
             </li>
             </ul>
@@ -455,20 +477,20 @@
             <h3 class="topic-title">Random graphs and processes</h3>
             <ul class="paper-list" role="list">
             <li class="paper row">
-              <div class="side"><span class="venue preprint">Preprint</span><span>2026</span></div>
+              <div class="side"><span class="venue preprint">arXiv</span><span class="side-note">2026</span></div>
               <div>
                 <h3><a href="https://arxiv.org/abs/2607.22324">The conclave process</a></h3>
                 <p class="authors">with <a href="https://www.wisdom.weizmann.ac.il/~itai">I. Benjamini</a>, <a href="https://weizmann.elsevierpure.com/en/persons/zhenhao-cai/">Z. Cai</a>, G. Chen and <a href="https://zhangsong-li.github.io">Z. Li</a></p>
-                <p class="paper-links"><a href="https://arxiv.org/abs/2607.22324">arXiv ↗</a></p>
+                <p class="paper-links"><a href="https://arxiv.org/abs/2607.22324">arXiv</a></p>
               </div>
             </li>
             <li class="paper row">
-              <div class="side"><span class="venue">ECP 2026</span></div>
+              <div class="side"><span class="venue journal">ECP 2026</span></div>
               <div>
                 <h3><a href="https://arxiv.org/abs/2504.21741">Asymptotic diameter of preferential attachment model</a></h3>
                 <p class="authors">with <a href="https://hangdu2000.github.io/MyHomePage/">H. Du</a>, <a href="https://zhangsong-li.github.io">Z. Li</a> and <a href="https://sites.google.com/view/haodongzhu">H. Zhu</a></p>
                 <p class="paper-note"><i>Electronic Communications in Probability</i></p>
-                <p class="paper-links"><a href="https://arxiv.org/abs/2504.21741">arXiv ↗</a><a href="https://projecteuclid.org/journals/electronic-communications-in-probability/volume-31/issue-none/Asymptotic-diameter-of-preferential-attachment-model/10.1214/26-ECP763.full">Journal ↗</a></p>
+                <p class="paper-links"><a href="https://arxiv.org/abs/2504.21741">arXiv</a><a href="https://projecteuclid.org/journals/electronic-communications-in-probability/volume-31/issue-none/Asymptotic-diameter-of-preferential-attachment-model/10.1214/26-ECP763.full">Journal</a></p>
               </div>
             </li>
             </ul>
@@ -481,56 +503,56 @@
             <h3 class="topic-title">Statistical inference on random graphs</h3>
             <ul class="paper-list" role="list">
               <li class="paper row">
-                <div class="side"><span class="venue preprint">Preprint</span><span>2026</span></div>
+                <div class="side"><span class="venue preprint">arXiv</span><span class="side-note">2026</span></div>
                 <div>
                   <h3><a href="https://arxiv.org/abs/2602.08173">Fundamental limits of community detection in contextual multi-layer stochastic block models</a></h3>
                   <p class="authors">with <a href="https://donghuang-stat.github.io">D. Huang</a> and <a href="https://zhangsong-li.github.io">Z. Li</a></p>
-                  <p class="paper-links"><a href="https://arxiv.org/abs/2602.08173">arXiv ↗</a></p>
+                  <p class="paper-links"><a href="https://arxiv.org/abs/2602.08173">arXiv</a></p>
                 </div>
               </li>
               <li class="paper row" data-selected>
-                <div class="side"><span class="venue">AoS 2026</span></div>
+                <div class="side"><span class="venue journal">AoS 2026</span></div>
                 <div>
                   <h3><a href="https://arxiv.org/abs/2409.00966">A computational transition for detecting correlated stochastic block models by low-degree polynomials</a></h3>
                   <p class="authors">with G. Chen, <a href="https://www.math.pku.edu.cn/teachers/dingjian/index.html">J. Ding</a> and <a href="https://zhangsong-li.github.io">Z. Li</a></p>
                   <p class="paper-note"><i>Annals of Statistics</i></p>
-                  <p class="paper-links"><a href="https://arxiv.org/abs/2409.00966">arXiv ↗</a><a href="https://projecteuclid.org/journals/annals-of-statistics/volume-54/issue-1/A-computational-transition-for-detecting-correlated-stochastic-block-models-by/10.1214/25-AOS2565.short">Journal ↗</a></p>
+                  <p class="paper-links"><a href="https://arxiv.org/abs/2409.00966">arXiv</a><a href="https://projecteuclid.org/journals/annals-of-statistics/volume-54/issue-1/A-computational-transition-for-detecting-correlated-stochastic-block-models-by/10.1214/25-AOS2565.short">Journal</a></p>
                 </div>
               </li>
               <li class="paper row">
-                <div class="side"><span class="venue">SODA 2026</span></div>
+                <div class="side"><span class="venue conf">SODA 2026</span></div>
                 <div>
                   <h3><a href="https://epubs.siam.org/doi/10.1137/1.9781611978971.101">Detecting correlation efficiently in very supercritical stochastic block models: breaking the Otter’s threshold barrier</a></h3>
                   <p class="authors">with G. Chen, <a href="https://www.math.pku.edu.cn/teachers/dingjian/index.html">J. Ding</a> and <a href="https://zhangsong-li.github.io">Z. Li</a></p>
                   <p class="paper-note"><i>ACM-SIAM Symposium on Discrete Algorithms (SODA 2026)</i></p>
-                  <p class="paper-links"><a href="https://epubs.siam.org/doi/10.1137/1.9781611978971.101">Conference ↗</a><a href="https://zhangsong-li.github.io/CDGL_SBM_Matching.pdf">Full version ↗</a></p>
+                  <p class="paper-links"><a href="https://epubs.siam.org/doi/10.1137/1.9781611978971.101">Conference</a><a href="https://zhangsong-li.github.io/CDGL_SBM_Matching.pdf">Full version</a></p>
                 </div>
               </li>
               <li class="paper row">
-                <div class="side"><span class="venue">ISIT 2026</span></div>
+                <div class="side"><span class="venue conf">ISIT 2026</span></div>
                 <div>
                   <h3><a href="https://arxiv.org/abs/2506.17527">Detection and reconstruction of a random hypergraph from noisy graph projection</a></h3>
                   <p class="authors">with <a href="https://zhangsong-li.github.io">Z. Li</a> and <a href="https://stat.uchicago.edu/people/profile/qiheng-xu/">Q. Xu</a></p>
                   <p class="paper-note"><i>IEEE International Symposium on Information Theory (ISIT 2026)</i></p>
-                  <p class="paper-links"><a href="https://arxiv.org/abs/2506.17527">arXiv ↗</a><a href="https://ieeexplore.ieee.org/document/11653948">Conference ↗</a></p>
+                  <p class="paper-links"><a href="https://arxiv.org/abs/2506.17527">arXiv</a><a href="https://ieeexplore.ieee.org/document/11653948">Conference</a></p>
                 </div>
               </li>
               <li class="paper row">
-                <div class="side"><span class="venue preprint">Preprint</span><span>2025</span></div>
+                <div class="side"><span class="venue preprint">arXiv</span><span class="side-note">2025</span></div>
                 <div>
                   <h3><a href="https://arxiv.org/abs/2503.06464">Detecting correlation efficiently in stochastic block models: breaking Otter’s threshold in the entire supercritical regime</a></h3>
                   <p class="authors">with G. Chen, <a href="https://www.math.pku.edu.cn/teachers/dingjian/index.html">J. Ding</a> and <a href="https://zhangsong-li.github.io">Z. Li</a></p>
-                  <p class="paper-links"><a href="https://arxiv.org/abs/2503.06464">arXiv ↗</a></p>
+                  <p class="paper-links"><a href="https://arxiv.org/abs/2503.06464">arXiv</a></p>
                 </div>
               </li>
               <li class="paper row" data-selected>
-                <div class="side"><span class="venue">COLT 2025</span><span>AAP 2026</span></div>
+                <div class="side"><span class="venue conf">COLT 2025</span><span class="venue journal">AAP 2026</span></div>
                 <div>
                   <h3><a href="https://arxiv.org/abs/2502.00514">A proof of the changepoint detection threshold conjecture in preferential attachment models</a></h3>
                   <p class="authors">with <a href="https://hangdu2000.github.io/MyHomePage/">H. Du</a> and <a href="https://people.duke.edu/~jx77/">J. Xu</a></p>
                   <p class="paper-note">Conference version: <i>Conference on Learning Theory (COLT 2025)</i><br>Journal version: <i>Annals of Applied Probability</i></p>
                   <p class="award">Best Poster Award at the 2026 Joint Workshop of RMTA &amp; SNAB</p>
-                  <p class="paper-links"><a href="https://arxiv.org/abs/2502.00514">arXiv ↗</a><a href="https://proceedings.mlr.press/v291/du25a.html">Conference ↗</a><a href="https://projecteuclid.org/journals/annals-of-applied-probability/volume-36/issue-6/A-proof-of-the-changepoint-detection-threshold-conjecture-in-preferential/10.1214/26-AAP2346.short">Journal ↗</a><a href="https://player.vimeo.com/video/1078141111">Video by Jiaming Xu ↗</a><a href="https://shuyanggong.github.io/Poster_RMTA_SNAB.pdf">Poster ↗</a></p>
+                  <p class="paper-links"><a href="https://arxiv.org/abs/2502.00514">arXiv</a><a href="https://proceedings.mlr.press/v291/du25a.html">Conference</a><a href="https://projecteuclid.org/journals/annals-of-applied-probability/volume-36/issue-6/A-proof-of-the-changepoint-detection-threshold-conjecture-in-preferential/10.1214/26-AAP2346.short">Journal</a><a href="https://player.vimeo.com/video/1078141111">Video by Jiaming Xu</a><a href="https://shuyanggong.github.io/Poster_RMTA_SNAB.pdf">Poster</a></p>
                 </div>
               </li>
             </ul>
@@ -539,19 +561,19 @@
             <h3 class="topic-title">Other statistics theory</h3>
             <ul class="paper-list" role="list">
               <li class="paper row" data-selected>
-                <div class="side"><span class="venue preprint">Preprint</span><span>2026</span></div>
+                <div class="side"><span class="venue preprint">arXiv</span><span class="side-note">2026</span></div>
                 <div>
                   <h3><a href="https://arxiv.org/abs/2611.29186">The broken-sample problem revisited II: Detecting hidden linear dependencies</a></h3>
                   <p class="authors">with <a href="http://www.stat.yale.edu/~yw562/">Y. Wu</a> and <a href="https://people.duke.edu/~jx77/">J. Xu</a></p>
-                  <p class="paper-links"><a href="https://arxiv.org/abs/2611.29186">arXiv ↗</a></p>
+                  <p class="paper-links"><a href="https://arxiv.org/abs/2611.29186">arXiv</a></p>
                 </div>
               </li>
               <li class="paper row">
-                <div class="side"><span class="venue preprint">Preprint</span><span>2024</span></div>
+                <div class="side"><span class="venue preprint">arXiv</span><span class="side-note">2024</span></div>
                 <div>
                   <h3><a href="https://arxiv.org/abs/2402.15095">The Umeyama algorithm for matching correlated Gaussian geometric models in the low-dimensional regime</a></h3>
                   <p class="authors">with <a href="https://zhangsong-li.github.io">Z. Li</a></p>
-                  <p class="paper-links"><a href="https://arxiv.org/abs/2402.15095">arXiv ↗</a></p>
+                  <p class="paper-links"><a href="https://arxiv.org/abs/2402.15095">arXiv</a></p>
                 </div>
               </li>
             </ul>
@@ -612,7 +634,7 @@
             <li class="talk row">
               <time class="side" datetime="2026-09-23">Sep 23, 2026</time>
               <div>
-                <p class="talk-title">Meet our postdocs</p>
+                <p class="talk-title">Statistical and computational limits in random models</p>
                 <p class="talk-venue">Yale FDS Colloquium · New Haven, USA</p>
               </div>
             </li>
