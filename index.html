@@ -7,8 +7,8 @@
   <meta name="description" content="Shuyang Gong (巩舒阳), FDS Postdoctoral Associate at the Institute for Foundations of Data Science, Yale University. Research in probability theory.">
   <meta name="author" content="Shuyang Gong">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#00356b" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0f2236" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#c5d4e6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#20262e" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Shuyang Gong · 巩舒阳">
   <meta property="og:description" content="FDS Postdoctoral Associate, Yale University. Research in probability theory.">
@@ -36,9 +36,13 @@
       --muted: #5b646d;
       --accent: #0b4f8f;
       --line: #d3dce8;
-      --bar: #00356b;        /* top bar: Yale blue */
-      --bar-edge: #00284f;
-      --bar-text: #c4d3e6;
+      --bar: #c5d4e6;        /* top bar: soft slate blue */
+      --bar-edge: #b3c4d9;
+      --bar-text: #34414f;
+      --bar-strong: #0f1c2b;
+      --bar-hover: rgba(0, 40, 90, .08);
+      --bar-active: rgba(255, 255, 255, .55);
+      --bar-line: #0b4f8f;
       --meta: 100px;   /* width of the left column (venues, dates) */
       --gap: 28px;
       --award: #c0392b;
@@ -51,9 +55,9 @@
       --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
     }
     @media (prefers-color-scheme: dark) {
-      :root:not([data-theme='light']) { --bar: #0f2236; --bar-edge: #08131f; --paper: #1b1f24; --ink: #e7ebee; --muted: #aab4be; --accent: #8cc2f8; --line: #3b434b; --award: #ff8f85; --badge-arxiv: #2a6f7d; --badge-arxiv-ink: #e6fbff; --badge-journal: #1f857b; --badge-conf: #2f6aa8; }
+      :root:not([data-theme='light']) { --bar: #20262e; --bar-edge: #0f1216; --bar-text: #b7c0ca; --bar-strong: #ffffff; --bar-hover: rgba(255,255,255,.08); --bar-active: rgba(255,255,255,.14); --bar-line: #8fc1f2; --paper: #1b1f24; --ink: #e7ebee; --muted: #aab4be; --accent: #8cc2f8; --line: #3b434b; --award: #ff8f85; --badge-arxiv: #2a6f7d; --badge-arxiv-ink: #e6fbff; --badge-journal: #1f857b; --badge-conf: #2f6aa8; }
     }
-    :root[data-theme='dark'] { color-scheme: dark; --bar: #0f2236; --bar-edge: #08131f; --paper: #1b1f24; --ink: #e7ebee; --muted: #aab4be; --accent: #8cc2f8; --line: #3b434b; --award: #ff8f85; --badge-arxiv: #2a6f7d; --badge-arxiv-ink: #e6fbff; --badge-journal: #1f857b; --badge-conf: #2f6aa8; }
+    :root[data-theme='dark'] { color-scheme: dark; --bar: #20262e; --bar-edge: #0f1216; --bar-text: #b7c0ca; --bar-strong: #ffffff; --bar-hover: rgba(255,255,255,.08); --bar-active: rgba(255,255,255,.14); --bar-line: #8fc1f2; --paper: #1b1f24; --ink: #e7ebee; --muted: #aab4be; --accent: #8cc2f8; --line: #3b434b; --award: #ff8f85; --badge-arxiv: #2a6f7d; --badge-arxiv-ink: #e6fbff; --badge-journal: #1f857b; --badge-conf: #2f6aa8; }
     :root[data-theme='light'] { color-scheme: light; }
 
     /* ---------- Base ---------- */
@@ -76,20 +80,20 @@
     .skip-link { position: absolute; top: -100px; left: 20px; z-index: 10; padding: 10px 18px; background: var(--paper); color: var(--ink); }
     .skip-link:focus { top: 8px; }
 
-    /* ---------- Top bar (dark, sticky) with tabs ---------- */
-    .topbar { position: sticky; top: 0; z-index: 20; background: var(--bar); border-bottom: 1px solid var(--bar-edge); box-shadow: 0 1px 8px rgba(0, 30, 70, .12); }
+    /* ---------- Top bar (sticky) with tabs ---------- */
+    .topbar { position: sticky; top: 0; z-index: 20; background: var(--bar); border-bottom: 1px solid var(--bar-edge); box-shadow: 0 1px 6px rgba(0, 30, 70, .06); }
     .topbar-inner { width: min(100% - 48px, 1080px); margin: 0 auto; min-height: 58px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; }
-    .brand { margin-right: auto; color: #fff; font: 600 17px/1.4 var(--sans); letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
-    .brand:hover { color: #fff; text-decoration: none; }
+    .brand { margin-right: auto; color: var(--bar-strong); font: 600 17px/1.4 var(--sans); letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
+    .brand:hover { color: var(--bar-strong); text-decoration: none; }
     .brand span { margin-left: 6px; font: 400 15px/1 var(--zh); letter-spacing: .08em; color: var(--bar-text); }
     .site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; font: 14px/1.5 var(--sans); }
     .site-nav a { padding: 6px 12px; border-radius: 6px; color: var(--bar-text); text-decoration: none; transition: color .15s, background-color .15s; }
-    .site-nav a:hover { color: #fff; background: rgba(255,255,255,.08); }
-    .site-nav a[aria-current='page'] { color: #fff; font-weight: 600; background: rgba(255,255,255,.16); box-shadow: inset 0 -2px 0 #8fc1f2; }
+    .site-nav a:hover { color: var(--bar-strong); background: var(--bar-hover); }
+    .site-nav a[aria-current='page'] { color: var(--bar-strong); font-weight: 600; background: var(--bar-active); box-shadow: inset 0 -2px 0 var(--bar-line); }
     .theme { position: relative; display: inline-flex; align-items: center; flex: none; }
     .theme::after { content: "\25BE"; position: absolute; right: 0; font: 9px/1 var(--sans); color: var(--bar-text); pointer-events: none; }
     .theme-picker { -webkit-appearance: none; appearance: none; color: var(--bar-text); background: transparent; border: 0; border-radius: 0; padding: 4px 12px 4px 6px; font: 12px/1.6 var(--sans); cursor: pointer; }
-    .theme-picker:hover { color: #fff; }
+    .theme-picker:hover { color: var(--bar-strong); }
     .theme-picker option { color: #111; }
     html:not(.js) .theme { display: none; }
 
@@ -174,11 +178,28 @@
     .paper-links a {                       /* outlined buttons: ABS / ARXIV / PDF style */
       display: inline-flex; align-items: center; padding: 3px 12px;
       border: 1px solid var(--ink); border-radius: 3px;
-      font: 500 11px/1.6 var(--sans); letter-spacing: .06em; text-transform: uppercase;
+      font: 500 12px/1.6 var(--sans); letter-spacing: .01em;
       color: var(--ink); text-decoration: none; background: transparent;
       transition: background-color .15s, color .15s, border-color .15s;
     }
     .paper-links a:hover { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+    .paper-links button {                  /* "Abstract" toggle, same look as the link buttons */
+      display: inline-flex; align-items: center; padding: 3px 12px; margin: 0; cursor: pointer;
+      border: 1px solid var(--ink); border-radius: 3px; background: transparent;
+      font: 500 12px/1.6 var(--sans); letter-spacing: .01em; color: var(--ink);
+      transition: background-color .15s, color .15s, border-color .15s;
+    }
+    .paper-links button:hover, .paper-links button[aria-expanded='true'] { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+    html:not(.js) .abs-toggle { display: none; }
+    .abstract {
+      margin-top: 12px; padding: 12px 16px; border: 1px dashed color-mix(in srgb, var(--muted) 55%, var(--paper)); border-radius: 4px;
+      font: 15px/1.75 var(--serif); color: var(--ink); text-wrap: pretty;
+    }
+    .abstract p + p { margin-top: 8px; }
+    .abstract .katex { font-size: 1.02em; }
+    .abstract .katex .hide-tail { position: relative; width: 100%; overflow: hidden; }   /* clip the √ line */
+    .abstract .katex svg { display: block; max-width: none; }
+    .abstract .katex-display { margin: .6em 0; overflow-x: auto; overflow-y: hidden; }
     .topic + .topic { margin-top: 18px; }
     .topic-title { margin-top: 18px; font: 600 12px/1.6 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
 
@@ -251,7 +272,7 @@
     @media (pointer: coarse) {
       .site-nav a { min-height: 40px; display: inline-flex; align-items: center; }
       .side-links a, .section-link, .footer-links a { min-height: 44px; display: inline-flex; align-items: center; }
-      .paper-links a { min-height: 36px; }
+      .paper-links a, .paper-links button { min-height: 36px; }
       .theme-picker { min-height: 44px; }
       .tag { padding-top: 9px; padding-bottom: 9px; }
     }
@@ -268,7 +289,7 @@
       body { font-size: 11pt; }
       .paper .side .venue { background: none !important; color: #111 !important; box-shadow: none; text-align: left; }
       .shell { width: 100%; }
-      .topbar, .skip-link, .footer-links, .tags, .sidebar .portrait { display: none; }
+      .topbar, .skip-link, .footer-links, .tags, .sidebar .portrait, .abs-toggle, .abstract { display: none !important; }
       .layout { display: block; padding-top: 0; }
       .paper, .talk, .course, .edu { break-inside: avoid; }
       h2 { break-after: avoid; }
@@ -341,7 +362,7 @@
               <p>Hello! Welcome to my homepage!</p>
               <p>I am an FDS postdoctoral associate at the <a href="https://fds.yale.edu">Institute for Foundations of Data Science, Yale University</a>, hosted by Prof. <a href="http://cs-www.cs.yale.edu/homes/spielman/">Daniel A. Spielman</a>. I'm also affiliated with <a href="https://statistics.yale.edu">Department of Statistics and Data Science, Yale University</a>. </p>
               <p>Previously, I obtained my Ph.D. degree in probability and mathematical statistics at the <a href="https://math.pku.edu.cn">School of Mathematical Sciences, Peking University</a>, where I was advised by Prof. <a href="https://math.pku.edu.cn/teachers/dayue/indexE.htm">Dayue Chen</a> and Prof. <a href="https://math.pku.edu.cn/teachers/dingjian/index.html">Jian Ding</a>. I obtained my B.S. degree in statistics from the Department of Mathematics, Shandong University.</p>
-              <p>My research interest is probability theory. My <a href="https://en.wikipedia.org/wiki/Erdős_number">Erdős Number</a> is 3.</p>
+              <p>My research interests are probability theory as well as its intersection with statistics: random constraint satisfaction problems, statistical-to-computational gaps, and statistical inference on random graphs. My <a href="https://en.wikipedia.org/wiki/Erdős_number">Erdős Number</a> is 3.</p>
             </div>
           </div>
         </section>
@@ -401,7 +422,7 @@
         <header class="page-intro">
           <p class="eyebrow">Shuyang Gong · Research</p>
           <h1>Research</h1>
-          <p>My research interest is probability theory.</p>
+          <p>My research interests are probability theory as well as its intersection with statistics: random constraint satisfaction problems, statistical-to-computational gaps, and statistical inference on random graphs.</p>
           <nav class="tags" aria-label="Research areas" data-counts>
             <a class="tag" href="#probability">Probability Theory</a>
             <a class="tag" href="#statistics">Statistics Theory</a>
@@ -419,7 +440,8 @@
               <div>
                 <h3><a href="https://arxiv.org/abs/2610.31736">Free energy fluctuations of symmetric perceptron models up to and including criticality</a></h3>
                 <p class="authors">with <a href="https://hangdu2000.github.io/MyHomePage/">H. Du</a>, <a href="https://www.bricehuang.com/index.html">B. Huang</a> and <a href="https://zhangsong-li.github.io">Z. Li</a></p>
-                <p class="paper-links"><a href="https://arxiv.org/abs/2610.31736">arXiv</a></p>
+                <p class="paper-links"><button type="button" class="abs-toggle" aria-expanded="false">Abstract</button><a href="https://arxiv.org/abs/2610.31736">arXiv</a></p>
+                <div class="abstract" hidden><p>We study the free energy fluctuations of spherical and Ising perceptron models with general even activations. These include the symmetric binary perceptron, the $U$-perceptron, and the bipartite Sherrington–Kirkpatrick model. Our main result is a Gaussian CLT for the free energy that holds both in the “high-temperature” interior of a second moment RS regime and on its “critical” boundary. At criticality, the CLT has scale $(\frac{\log N}{6})^{1/2}$, which matches the free energy fluctuations of the critical Sherrington–Kirkpatrick model and suggests this scaling is universal.</p><p>The proof shows that the perceptron model's free energy fluctuations are explained, up to an additive $o(1)$ error with high probability, by those of a corresponding spherical Hopfield model, and that this relation persists even at criticality. This proof strategy builds on a critical reweighted moment method developed by the first and third authors to identify the critical fluctuations of the SK free energy, which links these fluctuations to the spectral edge spacing of the disorder.</p></div>
               </div>
             </li>
             <li class="paper row" data-selected>
@@ -427,7 +449,8 @@
               <div>
                 <h3><a href="https://arxiv.org/abs/2610.06275">Strong freezing in binary perceptron models</a></h3>
                 <p class="authors">with <a href="https://fifalsp.github.io">S. Li</a></p>
-                <p class="paper-links"><a href="https://arxiv.org/abs/2610.06275">arXiv</a><a href="https://shuyanggong.github.io/strong_freezing_talk.pdf">Slides</a></p>
+                <p class="paper-links"><button type="button" class="abs-toggle" aria-expanded="false">Abstract</button><a href="https://arxiv.org/abs/2610.06275">arXiv</a><a href="https://shuyanggong.github.io/strong_freezing_talk.pdf">Slides</a></p>
+                <div class="abstract" hidden><p>The binary perceptron model concerns the set of solutions obtained by intersecting random half-spaces. One of the most striking physics predictions for this model, going back to Krauth and Mézard [KM89] and sharpened in [HWK13, HK14], is strong freezing: typical solutions are at Hamming distance of order $n$ from every other solution. This phenomenon has attracted a lot of attention over the years, partly because of its intricate connections to statistical physics and computational complexity. We prove strong freezing at every positive constraint density for a general class of perceptron models and for any disorder with independent entries of mean zero and unit variance. More precisely, with probability at least $1-e^{-cn^{1/2}}$, all but an $e^{-cn^{1/2}}$ fraction of the solutions have no other solution within Hamming distance $\delta n$. In particular, our result includes the asymmetric binary perceptron at every margin, for which strong freezing has been a long-standing open problem [KM89,HWK13,HK14], and the symmetric binary perceptron, for which we recover the strong freezing results of Perkins and Xu [PX24] and of Abbe, Li and Sly [ALS21]. Our proof crucially relies on replacing the number of constraints by a Poisson variable, which makes the numbers of constraints cutting out different subsets of the hypercube independent. Since each constraint can only remove solutions, the FKG inequality then decouples the partition function from the event that two nearby configurations are both solutions.</p></div>
               </div>
             </li>
             <li class="paper row">
@@ -436,7 +459,8 @@
                 <h3><a href="https://arxiv.org/abs/2604.00328">Stable algorithms cannot reliably find isolated perceptron solutions</a></h3>
                 <p class="authors">with <a href="https://www.bricehuang.com/index.html">B. Huang</a>, <a href="https://fifalsp.github.io">S. Li</a> and <a href="https://msellke.com">M. Sellke</a></p>
                 <p class="paper-note">Conference version: <i>IEEE Symposium on Foundations of Computer Science (FOCS 2026)</i></p>
-                <p class="paper-links"><a href="https://arxiv.org/abs/2604.00328">arXiv</a></p>
+                <p class="paper-links"><button type="button" class="abs-toggle" aria-expanded="false">Abstract</button><a href="https://arxiv.org/abs/2604.00328">arXiv</a></p>
+                <div class="abstract" hidden><p>We study the binary perceptron, a random constraint satisfaction problem that asks to find a Boolean vector in the intersection of independently chosen random halfspaces. A striking feature of this model is that at every positive constraint density, it is expected that a $1-o_N(1)$ fraction of solutions are <em>strongly isolated</em>, i.e. separated from all others by Hamming distance $\Omega(N)$. At the same time, efficient algorithms are known to find solutions at certain positive constraint densities. This raises a natural question: can any isolated solution be algorithmically visible?</p><p>We answer this in the negative: no algorithm whose output is stable under a tiny Gaussian resampling of the disorder can <em>reliably</em> locate isolated solutions. We show that any stable algorithm has success probability at most $\frac{3\cdot 17^{1/2}-9}{4}+o_N(1)\leq 0.84233$. Furthermore, every stable algorithm that finds a solution with probability $1-o_N(1)$ finds an isolated solution with probability $o_N(1)$. The class of stable algorithms we consider includes degree-$D$ polynomials up to $D\leq o(N/\log N)$; under the low-degree heuristic, this suggests that locating strongly isolated solutions requires running time $\exp(\widetilde{\Theta}(N))$.</p><p>Our proof does not use the overlap gap property. Instead, we show via Pitt's correlation inequality that after a random perturbation of the disorder, the number of solutions located close to a pre-existing isolated solution cannot concentrate at $1$.</p></div>
               </div>
             </li>
             </ul>
@@ -449,8 +473,9 @@
               <div>
                 <h3><a href="https://arxiv.org/abs/2507.19259">Finding a dense submatrix of a random matrix. Sharp bounds for online algorithms</a></h3>
                 <p class="authors">with <a href="https://shankarbhamidi.web.unc.edu">S. Bhamidi</a> and <a href="https://web.mit.edu/gamarnik/www/home.html">D. Gamarnik</a></p>
-                <p class="paper-note"><i>Electronic Communications in Probability</i></p>
-                <p class="paper-links"><a href="https://arxiv.org/abs/2507.19259">arXiv</a><a href="https://projecteuclid.org/journals/electronic-communications-in-probability/volume-31/issue-none/Finding-a-dense-submatrix-of-a-random-matrix-Sharp-bounds/10.1214/26-ECP759.full">Journal</a></p>
+                <p class="paper-note"><i>Electronic Communications in Probability</i> (2026)</p>
+                <p class="paper-links"><button type="button" class="abs-toggle" aria-expanded="false">Abstract</button><a href="https://arxiv.org/abs/2507.19259">arXiv</a><a href="https://projecteuclid.org/journals/electronic-communications-in-probability/volume-31/issue-none/Finding-a-dense-submatrix-of-a-random-matrix-Sharp-bounds/10.1214/26-ECP759.full">Journal</a></p>
+                <div class="abstract" hidden><p>We consider the problem of finding a dense submatrix of a matrix with i.i.d. Gaussian entries, where density is measured by average value. This problem arose from practical applications in biology and social sciences and is known to exhibit a computation-to-optimization gap between the optimal value and best values achievable by existing polynomial time algorithms. In this paper we consider the class of online algorithms, which includes the best known algorithm for this problem, and derive a tight approximation factor ${4\over 3\cdot 2^{1/2}}$ for this class. The result is established using a simple implementation of recently developed Branching-Overlap-Gap-Property. We further extend our results to $(\mathbb R^n)^{\otimes p}$ tensors with i.i.d. Gaussian entries, for which the approximation factor is proven to be ${2p^{1/2}/(1+p)}$.</p></div>
               </div>
             </li>
             <li class="paper row" data-selected>
@@ -458,8 +483,9 @@
               <div>
                 <h3><a href="https://arxiv.org/abs/2307.06590">The algorithmic phase transition of random graph alignment problem</a></h3>
                 <p class="authors">with <a href="https://hangdu2000.github.io/MyHomePage/">H. Du</a> and R. Huang</p>
-                <p class="paper-note"><i>Probability Theory and Related Fields</i></p>
-                <p class="paper-links"><a href="https://arxiv.org/abs/2307.06590">arXiv</a><a href="https://link.springer.com/article/10.1007/s00440-025-01370-z">Journal</a></p>
+                <p class="paper-note"><i>Probability Theory and Related Fields</i> (2025)</p>
+                <p class="paper-links"><button type="button" class="abs-toggle" aria-expanded="false">Abstract</button><a href="https://arxiv.org/abs/2307.06590">arXiv</a><a href="https://link.springer.com/article/10.1007/s00440-025-01370-z">Journal</a></p>
+                <div class="abstract" hidden><p>We study the graph alignment problem over two independent Erdős-Rényi graphs on $n$ vertices, with edge density $p$ falling into two regimes separated by the critical window around $p_c=(\log n/n)^{1/2}$. Our result reveals an algorithmic phase transition for this random optimization problem: polynomial-time approximation schemes exist in the sparse regime, while statistical-computational gap emerges in the dense regime. Additionally, we establish a sharp transition on the performance of online algorithms for this problem when $p$ lies in the dense regime, resulting in a $(8/9)^{1/2}$ multiplicative constant factor gap between achievable and optimal solutions.</p></div>
               </div>
             </li>
             <li class="paper row">
@@ -467,8 +493,9 @@
               <div>
                 <h3><a href="https://arxiv.org/abs/2210.07823">A polynomial-time approximation scheme for the maximal overlap of two independent Erdős–Rényi graphs</a></h3>
                 <p class="authors">with <a href="https://www.math.pku.edu.cn/teachers/dingjian/index.html">J. Ding</a> and <a href="https://hangdu2000.github.io/MyHomePage/">H. Du</a></p>
-                <p class="paper-note"><i>Random Structures and Algorithms</i></p>
-                <p class="paper-links"><a href="https://arxiv.org/abs/2210.07823">arXiv</a><a href="https://onlinelibrary.wiley.com/doi/10.1002/rsa.21212">Journal</a></p>
+                <p class="paper-note"><i>Random Structures and Algorithms</i> (2024)</p>
+                <p class="paper-links"><button type="button" class="abs-toggle" aria-expanded="false">Abstract</button><a href="https://arxiv.org/abs/2210.07823">arXiv</a><a href="https://onlinelibrary.wiley.com/doi/10.1002/rsa.21212">Journal</a></p>
+                <div class="abstract" hidden><p>For two independent Erdős-Rényi graphs $\mathbf G(n,p)$, we study the maximal overlap (i.e., the number of common edges) of these two graphs over all possible vertex correspondence. We present a polynomial-time algorithm which finds a vertex correspondence whose overlap approximates the maximal overlap up to a multiplicative factor that is arbitrarily close to 1. As a by-product, we prove that the maximal overlap is asymptotically $\frac{n}{2\alpha-1}$ for $p=n^{-\alpha}$ with some constant $\alpha\in (1/2,1)$.</p></div>
               </div>
             </li>
             </ul>
@@ -480,7 +507,8 @@
               <div class="side"><span class="venue preprint">arXiv</span><span class="side-note">2026</span></div>
               <div>
                 <h3><a href="https://arxiv.org/abs/2612.05941">The Spielman&ndash;Teng bound with the optimal exponential rate</a></h3>
-                <p class="paper-links"><a href="https://arxiv.org/abs/2612.05941">arXiv</a></p>
+                <p class="paper-links"><button type="button" class="abs-toggle" aria-expanded="false">Abstract</button><a href="https://arxiv.org/abs/2612.05941">arXiv</a></p>
+                <div class="abstract" hidden><p>Let $\mathsf B$ be an $n\times n$ matrix whose entries are independent and uniformly distributed on $\{-1,1\}$, and let $s_{min}(\mathsf B)$ be its least singular value. We prove the following bound with an additive error of exponential rate: $$\mathbb P(n^{1/2} s_{min}(\mathsf B)\le x)\le x+\big(\tfrac12+o(1)\big)^n$$ uniformly for $x\ge0$. This confirms the conjecture of Spielman and Teng with the optimal rate.</p></div>
               </div>
             </li>
             <li class="paper row">
@@ -488,7 +516,8 @@
               <div>
                 <h3><a href="https://arxiv.org/abs/2607.22324">The conclave process</a></h3>
                 <p class="authors">with <a href="https://www.wisdom.weizmann.ac.il/~itai">I. Benjamini</a>, <a href="https://weizmann.elsevierpure.com/en/persons/zhenhao-cai/">Z. Cai</a>, G. Chen and <a href="https://zhangsong-li.github.io">Z. Li</a></p>
-                <p class="paper-links"><a href="https://arxiv.org/abs/2607.22324">arXiv</a></p>
+                <p class="paper-links"><button type="button" class="abs-toggle" aria-expanded="false">Abstract</button><a href="https://arxiv.org/abs/2607.22324">arXiv</a></p>
+                <div class="abstract" hidden><p>We introduce a stochastic model for the papal conclave in which $n$ cardinals vote repeatedly among themselves until one cardinal receives all the votes. In each round, the probability that a cardinal votes for a given candidate is proportional to the $\alpha$-th power of that candidate's vote count in the preceding round. For $\alpha=1$, the model reduces to the Wright-Fisher model and is dual to Kingman's n-coalescent. We reveal a sharp transition in the absorption time $\mathcal{T}$ at $\alpha=1$. It was known that when $\alpha=1$, $\mathcal{T}$ is typically of order $n$. We prove that for $\alpha&gt;1$, it drops to order $\textit{loglog n.}$ In contrast, for $\alpha&lt;1$, $\mathcal{T}$ is typically at least $\exp(\Omega(n))$. We also prove a sharp phase transition in the identity of the winner when $\alpha&gt;1$. For every positive integer $k$, if $2^{1/k}&lt;\alpha&lt;2^{1/(k-1)}$ (where we write $2^{1/0} = +\infty$), with probability tending to 1 as $n\to\infty$, the eventual winner is the unique leader after round $k$. These results show that reinforced voting processes reach consensus remarkably quickly even for large electorates.</p></div>
               </div>
             </li>
             <li class="paper row">
@@ -496,8 +525,9 @@
               <div>
                 <h3><a href="https://arxiv.org/abs/2504.21741">Asymptotic diameter of preferential attachment model</a></h3>
                 <p class="authors">with <a href="https://hangdu2000.github.io/MyHomePage/">H. Du</a>, <a href="https://zhangsong-li.github.io">Z. Li</a> and <a href="https://sites.google.com/view/haodongzhu">H. Zhu</a></p>
-                <p class="paper-note"><i>Electronic Communications in Probability</i></p>
-                <p class="paper-links"><a href="https://arxiv.org/abs/2504.21741">arXiv</a><a href="https://projecteuclid.org/journals/electronic-communications-in-probability/volume-31/issue-none/Asymptotic-diameter-of-preferential-attachment-model/10.1214/26-ECP763.full">Journal</a></p>
+                <p class="paper-note"><i>Electronic Communications in Probability</i> (2026)</p>
+                <p class="paper-links"><button type="button" class="abs-toggle" aria-expanded="false">Abstract</button><a href="https://arxiv.org/abs/2504.21741">arXiv</a><a href="https://projecteuclid.org/journals/electronic-communications-in-probability/volume-31/issue-none/Asymptotic-diameter-of-preferential-attachment-model/10.1214/26-ECP763.full">Journal</a></p>
+                <div class="abstract" hidden><p>We study the asymptotic diameter of the preferential attachment model $\mathrm{PA}_n^{(m,\delta)}$ with parameters $m \ge 2$ and $\delta &gt; 0$. Building on the recent work [VZ25], we prove that the diameter of $G_n \sim \mathrm{PA}_n^{(m,\delta)}$ is $(1+o(1))\log_\nu n$ with high probability, where $\nu$ is the exponential growth rate of the local weak limit of $G_n$. Our result confirms the conjecture in [VZ25] and closes the remaining gap in understanding the asymptotic diameter of preferential attachment graphs with general parameters $m \ge 1$ and $\delta &gt;-m$. Our proof follows a general recipe that relates the diameter of a random graph to its typical distance, which we expect to have applicability in a broader range of models.</p></div>
               </div>
             </li>
             </ul>
@@ -514,7 +544,8 @@
                 <div>
                   <h3><a href="https://arxiv.org/abs/2602.08173">Fundamental limits of community detection in contextual multi-layer stochastic block models</a></h3>
                   <p class="authors">with <a href="https://donghuang-stat.github.io">D. Huang</a> and <a href="https://zhangsong-li.github.io">Z. Li</a></p>
-                  <p class="paper-links"><a href="https://arxiv.org/abs/2602.08173">arXiv</a></p>
+                  <p class="paper-links"><button type="button" class="abs-toggle" aria-expanded="false">Abstract</button><a href="https://arxiv.org/abs/2602.08173">arXiv</a></p>
+                  <div class="abstract" hidden><p>We consider the problem of community detection from the joint observation of a high-dimensional covariate matrix and $L$ sparse networks, all encoding noisy, partial information about the latent community labels of $n$ subjects. In the asymptotic regime where the networks have constant average degree and the number of features $p$ grows proportionally with $n$, we derive a sharp threshold under which detecting and estimating the subject labels is possible. Our results extend the work of [MN23] to the constant-degree regime with noisy measurements, and also resolve a conjecture in [YLS24+] when the number of networks is a constant.</p><p>Our information-theoretic lower bound is obtained via a novel comparison inequality between Bernoulli and Gaussian moments, as well as a statistical variant of the “recovery to chi-square divergence reduction” argument inspired by [DHSS25]. On the algorithmic side, we design efficient algorithms based on counting decorated cycles and decorated paths and prove that they achieve the sharp threshold for both detection and weak recovery. In particular, our results show that there is no statistical-computational gap in this setting.</p></div>
                 </div>
               </li>
               <li class="paper row" data-selected>
@@ -522,8 +553,9 @@
                 <div>
                   <h3><a href="https://arxiv.org/abs/2409.00966">A computational transition for detecting correlated stochastic block models by low-degree polynomials</a></h3>
                   <p class="authors">with G. Chen, <a href="https://www.math.pku.edu.cn/teachers/dingjian/index.html">J. Ding</a> and <a href="https://zhangsong-li.github.io">Z. Li</a></p>
-                  <p class="paper-note"><i>Annals of Statistics</i></p>
-                  <p class="paper-links"><a href="https://arxiv.org/abs/2409.00966">arXiv</a><a href="https://projecteuclid.org/journals/annals-of-statistics/volume-54/issue-1/A-computational-transition-for-detecting-correlated-stochastic-block-models-by/10.1214/25-AOS2565.short">Journal</a></p>
+                  <p class="paper-note"><i>Annals of Statistics</i> (2026)</p>
+                  <p class="paper-links"><button type="button" class="abs-toggle" aria-expanded="false">Abstract</button><a href="https://arxiv.org/abs/2409.00966">arXiv</a><a href="https://projecteuclid.org/journals/annals-of-statistics/volume-54/issue-1/A-computational-transition-for-detecting-correlated-stochastic-block-models-by/10.1214/25-AOS2565.short">Journal</a></p>
+                  <div class="abstract" hidden><p>Detection of correlation in a pair of random graphs is a fundamental statistical and computational problem that has been extensively studied in recent years. In this work, we consider a pair of correlated (sparse) stochastic block models $\mathcal{S}(n,\tfrac{\lambda}{n};k,\epsilon;s)$ that are subsampled from a common parent stochastic block model $\mathcal S(n,\tfrac{\lambda}{n};k,\epsilon)$ with $k=O(1)$ symmetric communities, average degree $\lambda=O(1)$, divergence parameter $\epsilon$, and subsampling probability $s$.</p><p>For the detection problem of distinguishing this model from a pair of independent Erdős-Rényi graphs with the same edge density $\mathcal{G}(n,\tfrac{\lambda s}{n})$, we focus on tests based on <em>low-degree polynomials</em> of the entries of the adjacency matrices, and we determine the threshold that separates the easy and hard regimes. More precisely, we show that this class of tests can distinguish these two models if and only if $s&gt; \min \{ \alpha^{1/2}, \frac{1}{\lambda \epsilon^2} \}$, where $\alpha\approx 0.338$ is the Otter's constant and $\frac{1}{\lambda \epsilon^2}$ is the Kesten-Stigum threshold. Combining a reduction argument in [Li25+], our hardness result also implies low-degree hardness for partial recovery and detection (to independent block models) when $s&lt; \min \{ \alpha^{1/2}, \frac{1}{\lambda \epsilon^2} \}$. Finally, our proof of low-degree hardness is based on a conditional variant of the low-degree likelihood calculation.</p></div>
                 </div>
               </li>
               <li class="paper row">
@@ -532,7 +564,8 @@
                   <h3><a href="https://epubs.siam.org/doi/10.1137/1.9781611978971.101">Detecting correlation efficiently in very supercritical stochastic block models: breaking the Otter’s threshold barrier</a></h3>
                   <p class="authors">with G. Chen, <a href="https://www.math.pku.edu.cn/teachers/dingjian/index.html">J. Ding</a> and <a href="https://zhangsong-li.github.io">Z. Li</a></p>
                   <p class="paper-note"><i>ACM-SIAM Symposium on Discrete Algorithms (SODA 2026)</i></p>
-                  <p class="paper-links"><a href="https://epubs.siam.org/doi/10.1137/1.9781611978971.101">Conference</a><a href="https://zhangsong-li.github.io/CDGL_SBM_Matching.pdf">Full version</a></p>
+                  <p class="paper-links"><button type="button" class="abs-toggle" aria-expanded="false">Abstract</button><a href="https://epubs.siam.org/doi/10.1137/1.9781611978971.101">Conference</a><a href="https://zhangsong-li.github.io/CDGL_SBM_Matching.pdf">Full version</a></p>
+                  <div class="abstract" hidden><p>Consider a pair of sparse correlated stochastic block models $\mathcal S(n,\frac{\lambda}{n},\epsilon;s)$ subsampled from a common parent stochastic block model with two symmetric communities, average degree $\lambda=O(1)$ and divergence parameter $\epsilon \in (0,1)$. For all $\epsilon\in(0,1)$, we construct a statistic based on the combination of two low-degree polynomials and show that there exists a sufficiently small constant $\delta=\delta(\epsilon)&gt;0$ and a sufficiently large constant $\Delta=\Delta(\epsilon,\delta)$ such that when $\lambda&gt;\Delta$ and $s&gt;\alpha^{1/2}-\delta$ where $\alpha\approx 0.338$ is Otter's constant, this statistic can distinguish this model and a pair of independent stochastic block models $\mathcal S(n,\frac{\lambda s}{n},\epsilon)$ with probability $1-o(1)$. We also provide an efficient algorithm that approximates this statistic in polynomial time.</p><p>The crux of our statistic's construction lies in a carefully curated family of multigraphs called <em>decorated trees</em>, which enables effective aggregation of the community signal and graph correlation from the counts of the same decorated tree while suppressing the undesirable correlations among counts of different decorated trees.</p></div>
                 </div>
               </li>
               <li class="paper row">
@@ -541,7 +574,8 @@
                   <h3><a href="https://arxiv.org/abs/2506.17527">Detection and reconstruction of a random hypergraph from noisy graph projection</a></h3>
                   <p class="authors">with <a href="https://zhangsong-li.github.io">Z. Li</a> and <a href="https://stat.uchicago.edu/people/profile/qiheng-xu/">Q. Xu</a></p>
                   <p class="paper-note">Conference version: <i>IEEE International Symposium on Information Theory (ISIT 2026)</i><br>Journal version: <i>IEEE Transactions on Information Theory</i></p>
-                  <p class="paper-links"><a href="https://arxiv.org/abs/2506.17527">arXiv</a><a href="https://ieeexplore.ieee.org/document/11653948">Conference</a></p>
+                  <p class="paper-links"><button type="button" class="abs-toggle" aria-expanded="false">Abstract</button><a href="https://arxiv.org/abs/2506.17527">arXiv</a><a href="https://ieeexplore.ieee.org/document/11653948">Conference</a></p>
+                  <div class="abstract" hidden><p>For a $d$-uniform random hypergraph on $n$ vertices in which hyperedges are included i.i.d. so that the average degree in the hypergraph is $n^{\delta+o(1)}$, the projection of such a hypergraph is a graph on the same $n$ vertices where an edge connects two vertices if and only if they belong to the same hyperedge. In this work, we study the inference problem where the observation is a <em>noisy</em> version of the graph projection where each edge in the projection is kept with probability $p=n^{-1+\alpha+o(1)}$ and each edge not in the projection is added with probability $q=n^{-1+\beta+o(1)}$. For all fixed $d\ge 3$, we establish sharp thresholds for both detection (distinguishing the noisy projection from an Erdős–Rényi random graph with edge density $q$) and reconstruction (estimating the original hypergraph). Notably, our results reveal a <em>detection-reconstruction gap</em> phenomenon in this problem. Our work also answers a problem raised in [BGPY25+].</p></div>
                 </div>
               </li>
               <li class="paper row">
@@ -550,7 +584,8 @@
                   <h3><a href="https://arxiv.org/abs/2503.06464">Detecting correlation efficiently in stochastic block models: breaking Otter’s threshold in the entire supercritical regime</a></h3>
                   <p class="authors">with G. Chen, <a href="https://www.math.pku.edu.cn/teachers/dingjian/index.html">J. Ding</a> and <a href="https://zhangsong-li.github.io">Z. Li</a></p>
                   <p class="paper-note"><i>Probability Theory and Related Fields</i></p>
-                  <p class="paper-links"><a href="https://arxiv.org/abs/2503.06464">arXiv</a></p>
+                  <p class="paper-links"><button type="button" class="abs-toggle" aria-expanded="false">Abstract</button><a href="https://arxiv.org/abs/2503.06464">arXiv</a></p>
+                  <div class="abstract" hidden><p>Consider a pair of sparse correlated stochastic block models $\mathcal S(n,\tfrac{\lambda}{n},\epsilon;s)$ subsampled from a common parent stochastic block model with two symmetric communities, average degree $\lambda=O(1)$, divergence parameter $\epsilon\in (0,1)$ and subsampling probability $s$. For all $\epsilon\in(0,1)$ and $\Delta&gt;0$, we construct a statistic based on the combination of two low-degree polynomials and show that there exists a sufficiently small constant $\delta=\delta(\epsilon,\lambda,\Delta)&gt;0$ such that if $\epsilon^2 \lambda s&gt;1+\Delta$ and $s&gt;\alpha^{1/2}-\delta$ where $\alpha\approx 0.338$ is Otter's constant, this statistic can distinguish this model and a pair of independent stochastic block models $\mathcal S(n,\tfrac{\lambda s}{n},\epsilon)$ with probability $1-o(1)$. We also provide an efficient algorithm that approximates this statistic in polynomial time.</p><p>The crux of our statistic's construction lies in a carefully curated family of multigraphs called <em>decorated trees</em>, which enables effective aggregation of the community signal and graph correlation by leveraging the counts of the same decorated tree while suppressing the undesirable correlations among counts of different decorated trees. We believe such construction may be of independent interest.</p></div>
                 </div>
               </li>
               <li class="paper row" data-selected>
@@ -558,9 +593,10 @@
                 <div>
                   <h3><a href="https://arxiv.org/abs/2502.00514">A proof of the changepoint detection threshold conjecture in preferential attachment models</a></h3>
                   <p class="authors">with <a href="https://hangdu2000.github.io/MyHomePage/">H. Du</a> and <a href="https://people.duke.edu/~jx77/">J. Xu</a></p>
-                  <p class="paper-note">Conference version: <i>Conference on Learning Theory (COLT 2025)</i><br>Journal version: <i>Annals of Applied Probability</i></p>
+                  <p class="paper-note">Conference version: <i>Conference on Learning Theory (COLT 2025)</i><br>Journal version: <i>Annals of Applied Probability</i> (2026)</p>
                   <p class="award">Best Poster Award at the 2026 Joint Workshop of RMTA &amp; SNAB</p>
-                  <p class="paper-links"><a href="https://arxiv.org/abs/2502.00514">arXiv</a><a href="https://proceedings.mlr.press/v291/du25a.html">Conference</a><a href="https://projecteuclid.org/journals/annals-of-applied-probability/volume-36/issue-6/A-proof-of-the-changepoint-detection-threshold-conjecture-in-preferential/10.1214/26-AAP2346.short">Journal</a><a href="https://player.vimeo.com/video/1078141111">Video by Jiaming Xu</a><a href="https://shuyanggong.github.io/Poster_RMTA_SNAB.pdf">Poster</a></p>
+                  <p class="paper-links"><button type="button" class="abs-toggle" aria-expanded="false">Abstract</button><a href="https://arxiv.org/abs/2502.00514">arXiv</a><a href="https://proceedings.mlr.press/v291/du25a.html">Conference</a><a href="https://projecteuclid.org/journals/annals-of-applied-probability/volume-36/issue-6/A-proof-of-the-changepoint-detection-threshold-conjecture-in-preferential/10.1214/26-AAP2346.short">Journal</a><a href="https://player.vimeo.com/video/1078141111">Video by Jiaming Xu</a><a href="https://shuyanggong.github.io/Poster_RMTA_SNAB.pdf">Poster</a></p>
+                  <div class="abstract" hidden><p>We investigate the problem of detecting and estimating a changepoint in the attachment function of a network evolving according to a preferential attachment model on $n$ vertices, using only a single final snapshot of the network. Bet et al. show that a simple test based on thresholding the number of vertices with minimum degrees can detect the changepoint when the change occurs at time $n-\Omega(n^{1/2})$. They further make the striking conjecture that detection becomes impossible for any test if the change occurs at time $n-o(n^{1/2}).$ Kaddouri et al. make a step forward by proving the detection is impossible if the change occurs at time $n-o(n^{1/3}).$ In this paper, we resolve the conjecture affirmatively, proving that detection is indeed impossible if the change occurs at time $n-o(n^{1/2}).$ Furthermore, we establish that estimating the changepoint with an error smaller than $o(n^{1/2})$ is also impossible, thereby confirming that the estimator proposed in Bhamidi et al. is order-optimal.</p></div>
                 </div>
               </li>
             </ul>
@@ -573,7 +609,8 @@
                 <div>
                   <h3><a href="https://arxiv.org/abs/2611.29186">The broken-sample problem revisited II: Detecting hidden linear dependencies</a></h3>
                   <p class="authors">with <a href="http://www.stat.yale.edu/~yw562/">Y. Wu</a> and <a href="https://people.duke.edu/~jx77/">J. Xu</a></p>
-                  <p class="paper-links"><a href="https://arxiv.org/abs/2611.29186">arXiv</a></p>
+                  <p class="paper-links"><button type="button" class="abs-toggle" aria-expanded="false">Abstract</button><a href="https://arxiv.org/abs/2611.29186">arXiv</a></p>
+                  <div class="abstract" hidden><p>We study the detection problem for shuffled linear regression, in which the covariates and the responses are either independent or linearly related through a latent correspondence. Consider independent standard Gaussian covariates \(X_1,\ldots,X_n\in\mathbb R^d\) and scalar responses \(Y_1,\ldots,Y_n\). In a shuffled linear model, \(Y_i=\langle X_{\pi_*(i)},\beta_*\rangle+\sigma Z_i\), where both the permutation \(\pi_*\) and the regression coefficient $\beta_*$ are latent and $Z_i$'s are white Gaussian noise. The goal is to distinguish this model from one in which the covariates and responses are independent with the same marginal distribution.</p><p>In the low-dimensional regime of $d \ll \frac{\log n}{\log\log n}$, we show that the detection threshold is given by $\sigma=o(1)$ for fixed $d$ and $\sigma^2 = \Theta(\frac{1}{d\log d})$ for growing $d$; both thresholds are achieved in nearly linear time using moment-based test statistics inspired by matched filters in signal processing. For higher dimensions, tests based on sliced Wasserstein distance succeed when $\sigma^2 = o(\frac{1}{(d\log d)^2})$, while the optimal threshold remains open.</p><p>As a by-product, we show that the shuffled linear model exhibits an “all-or-nothing” phase transition for estimating $\beta_*$ at $\sigma^2\asymp \frac{1}{d\log d}$ in low dimensions. In particular, $\beta_*$ can be consistently estimated in nearly linear time, even when it is information-theoretically impossible to recover any positive fraction of the latent matching $\pi^*$.</p></div>
                 </div>
               </li>
               <li class="paper row">
@@ -581,7 +618,8 @@
                 <div>
                   <h3><a href="https://arxiv.org/abs/2402.15095">The Umeyama algorithm for matching correlated Gaussian geometric models in the low-dimensional regime</a></h3>
                   <p class="authors">with <a href="https://zhangsong-li.github.io">Z. Li</a></p>
-                  <p class="paper-links"><a href="https://arxiv.org/abs/2402.15095">arXiv</a></p>
+                  <p class="paper-links"><button type="button" class="abs-toggle" aria-expanded="false">Abstract</button><a href="https://arxiv.org/abs/2402.15095">arXiv</a></p>
+                  <div class="abstract" hidden><p>Motivated by the problem of matching two correlated random geometric graphs, we study the problem of matching two Gaussian geometric models correlated through a latent node permutation. Specifically, given an unknown permutation $\pi^*$ on $\{1,\ldots,n\}$ and given $n$ i.i.d. pairs of correlated Gaussian vectors $\{X_{\pi^*(i)},Y_i\}$ in $\mathbb{R}^d$ with noise parameter $\sigma$, we consider two types of (correlated) weighted complete graphs with edge weights given by $A_{i,j}=\langle X_i,X_j \rangle$, $B_{i,j}=\langle Y_i,Y_j \rangle$. The goal is to recover the hidden vertex correspondence $\pi^*$ based on the observed matrices $A$ and $B$. For the low-dimensional regime where $d=O(\log n)$, Wang, Wu, Xu, and Yolou [WWXY22+] established the information thresholds for exact and almost exact recovery in matching correlated Gaussian geometric models. They also conducted numerical experiments for the classical Umeyama algorithm. In our work, we prove that this algorithm achieves exact recovery of $\pi^*$ when the noise parameter $\sigma=o(d^{-3}n^{-2/d})$, and almost exact recovery when $\sigma=o(d^{-3}n^{-1/d})$. Our results approach the information thresholds up to a $\operatorname{poly}(d)$ factor in the low-dimensional regime.</p></div>
                 </div>
               </li>
             </ul>
@@ -851,6 +889,59 @@
       });
       toArray(document.querySelectorAll('.status-heading .count')).forEach(function (c) {
         c.textContent = c.closest('section').querySelectorAll('li').length;
+      });
+
+      /* ---- "Abstract" buttons: show / hide the abstract under a paper.
+         Math is typeset with KaTeX, loaded the first time an abstract is opened. ---- */
+      var katexReady = null;
+      function loadKatex() {
+        if (katexReady) return katexReady;
+        katexReady = new Promise(function (resolve) {
+          var base = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
+          /* Typeset only after BOTH the stylesheet and the scripts have loaded:
+             without KaTeX's CSS a square root shows up as a long bare line. */
+          var pending = 2, failed = false;
+          var done = function () { if (--pending === 0) resolve(!failed); };
+          var fail = function () { failed = true; done(); };
+          var css = document.createElement('link');
+          css.rel = 'stylesheet'; css.href = base + 'katex.min.css';
+          css.onload = done; css.onerror = fail;
+          document.head.appendChild(css);
+          var add = function (src, next) {
+            var s = document.createElement('script');
+            s.src = src; s.onload = next; s.onerror = fail;
+            document.head.appendChild(s);
+          };
+          add(base + 'katex.min.js', function () {
+            add(base + 'contrib/auto-render.min.js', done);
+          });
+        });
+        return katexReady;
+      }
+      function typeset(el) {
+        if (el.hasAttribute('data-typeset')) return;
+        loadKatex().then(function (ok) {
+          if (!ok || !window.renderMathInElement || el.hasAttribute('data-typeset')) return;
+          window.renderMathInElement(el, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false },
+              { left: '\\(', right: '\\)', display: false }
+            ],
+            throwOnError: false
+          });
+          el.setAttribute('data-typeset', '');
+        });
+      }
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest && e.target.closest('.abs-toggle');
+        if (!btn) return;
+        var panel = btn.closest('li').querySelector('.abstract');
+        if (!panel) return;
+        var open = panel.hidden;
+        panel.hidden = !open;
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) typeset(panel);
       });
 
       /* ---- Open outside links (arXiv, journals, PDFs) in a new tab ---- */
