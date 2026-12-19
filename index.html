@@ -105,6 +105,8 @@
     .contact-list dt { margin-top: 12px; font: 10.5px/1.6 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
     .contact-list dd { margin: 2px 0 0; font: 13.5px/1.6 var(--sans); color: var(--ink); }
     .contact-list dt:first-of-type + dd, .contact-list dt:first-of-type + dd + dd { font-weight: 600; }
+    .contact-list .email { color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+    .contact-list .email:hover { color: var(--accent); text-decoration: underline; }
     .side-links { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font: 13px/2 var(--sans); }
 
     /* ---------- Views (Home / Research / Talks / Teaching) ---------- */
@@ -330,8 +332,8 @@
         <h2 class="side-title">Contact</h2>
         <dl class="contact-list">
           <dt>Email</dt>
-          <dd><span class="nowrap">firstname dot lastname</span> <span class="nowrap">at yale dot edu</span></dd>
-          <dd><span class="nowrap">gongsyprob at gmail dot com</span></dd>
+          <dd><a class="email" href="mailto:shuyang.gong@yale.edu">shuyang.gong@yale.edu</a></dd>
+          <dd><a class="email" href="mailto:gongsyprob@gmail.com">gongsyprob@gmail.com</a></dd>
           <dt>Office</dt>
           <dd>Kline Tower, Room 1319<br>
             219 Prospect Street<br>
